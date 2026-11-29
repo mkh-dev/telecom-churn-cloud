@@ -66,11 +66,11 @@ L'image cible Azure Container Apps (`linux/amd64`). Depuis un Mac (Apple Silicon
 
 ```bash
 cd api
-docker buildx build --platform linux/amd64 -t telecom-churn-api:0.3.0 \
+docker buildx build --platform linux/amd64 -t telecom-churn-api:0.4.0 \
   --build-arg GIT_SHA=$(git rev-parse --short HEAD) --load .
-docker run --rm -p 8000:8000 telecom-churn-api:0.3.0
-docker run --rm -p 8001:8000 -e MODEL_PATH=/app/models/model-2.0.0.joblib telecom-churn-api:0.3.0   # modèle B
-docker image ls telecom-churn-api:0.3.0
+docker run --rm -p 8000:8000 telecom-churn-api:0.4.0
+docker run --rm -p 8001:8000 -e AB_MODEL_PATH=/app/models/model-2.0.0.joblib -e AB_WEIGHT=0.2 telecom-churn-api:0.4.0   # A/B 80/20
+docker image ls telecom-churn-api:0.4.0
 ```
 
 - Multi-étapes : venv construit dans une première étape, copié dans une image `python:3.12-slim` propre.
@@ -93,8 +93,9 @@ docker image ls telecom-churn-api:0.3.0
 Aucun secret n'est dans le code ni dans l'image : la chaîne de connexion est fournie par Container Apps
 (secret référencé par `secretref:`).
 
-Bonus A/B : une deuxième révision Container Apps avec un autre `MODEL_PATH` / `MODEL_VERSION`
-suffit, sans changer le code (voir `deploy/containerapp.md`).
+Bonus A/B : avec `AB_MODEL_PATH` et `AB_WEIGHT` (par exemple 0.2), l'API charge un second modèle et lui
+envoie cette part des requêtes (l'environnement Container Apps express n'accepte qu'une révision active).
+Voir `deploy/containerapp.md` et `../docs/bonus-ab.md`.
 
 ## Contrat de l'API
 
@@ -151,7 +152,7 @@ readiness bloque alors le trafic).
 
 ### `GET /version`
 
-`{"api_version": "0.3.0", "model_version": "1.0.0", "commit": "3f2c1e9"}` : `commit` est le SHA court du commit,
+`{"api_version": "0.4.0", "model_version": "1.0.0", "commit": "3f2c1e9"}` : `commit` est le SHA court du commit,
 inscrit dans l'image par la CI (`--build-arg GIT_SHA=<sha court>`) ; `dev` pour un build local sans cet argument.
 
 ### `GET /metrics`

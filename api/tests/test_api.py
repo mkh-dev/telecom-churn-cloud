@@ -184,3 +184,39 @@ def test_ml_versions_match_model_requirements():
     api, model = pinned(API_DIR / "requirements.txt"), pinned(model_reqs)
     for lib in ("scikit-learn", "numpy", "pandas", "joblib"):
         assert api[lib] == model[lib], f"{lib} : api {api[lib]} != model {model[lib]}"
+
+
+# --- Bonus A/B (partage du trafic dans l'API) -------------------------------------------------------
+
+
+def _ab_client(monkeypatch, weight: str) -> TestClient:
+    for var in ("MODEL_PATH", "MODEL_VERSION", "AB_MODEL_VERSION"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("AB_MODEL_PATH", str(API_DIR / "models" / "model-2.0.0.joblib"))
+    monkeypatch.setenv("AB_WEIGHT", weight)
+    return TestClient(app)
+
+
+def test_ab_weight_1_sends_everything_to_model_b(monkeypatch, sample_customers):
+    with _ab_client(monkeypatch, "1.0") as c:
+        versions = {c.post("/predict", json={"customers": sample_customers}).json()["model_version"] for _ in range(5)}
+        body = c.get("/version").json()
+    assert versions == {"2.0.0"}
+    assert body["ab_model_version"] == "2.0.0"
+    assert body["ab_weight"] == 1.0
+
+
+def test_ab_weight_0_keeps_model_a(monkeypatch, sample_customers):
+    with _ab_client(monkeypatch, "0") as c:
+        versions = {c.post("/predict", json={"customers": sample_customers}).json()["model_version"] for _ in range(5)}
+        body = c.get("/version").json()
+    assert versions == {"1.0.0"}
+    assert "ab_model_version" not in body
+
+
+def test_ab_split_is_close_to_weight(monkeypatch, sample_customers):
+    monkeypatch.setattr("app.main._ab_draw", iter([0.1, 0.5, 0.9, 0.15, 0.3] * 4).__next__)
+    with _ab_client(monkeypatch, "0.2") as c:
+        versions = [c.post("/predict", json={"customers": sample_customers}).json()["model_version"] for _ in range(20)]
+    assert versions.count("2.0.0") == 8  # tirages < 0.2 : 0.1 et 0.15, 4 fois chacun
+    assert versions.count("1.0.0") == 12
