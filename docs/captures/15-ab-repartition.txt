@@ -1,0 +1,17 @@
+# Bonus A/B — répartition observée sur 100 appels (Cloud Shell, 29/11/2026 vers 15 h 10, heure de Paris)
+$ bash infra/api/ab_test.sh check
+== 100 appels à https://api-churn.salmonsmoke-322316a5.francecentral.azurecontainerapps.io/predict
+   modèle 1.0.0    :  83 réponses (83 %)
+   modèle 2.0.0    :  17 réponses (17 %)
+Attendu : environ 80 % pour 1.0.0 et 20 % pour 2.0.0.
+Latences comparées : docs/kql/bonus-latence-ab.kql dans Application Insights (après quelques minutes).
+
+# 17 % au lieu de 20 % : écart normal pour un tirage au sort sur 100 requêtes
+# (écart-type attendu : racine(100 x 0,2 x 0,8) = 4 réponses).
+
+# Deuxième passage (29/11/2026 vers 15 h 35, après le branchement d'Application Insights par infra/monitoring.sh)
+$ bash infra/api/ab_test.sh check
+   modèle 1.0.0    :  73 réponses (73 %)
+   modèle 2.0.0    :  27 réponses (27 %)
+# Sur l'ensemble des appels vus par Application Insights (capture 16-ab-kql.png) :
+# 237 appels au modèle 1.0.0 (77,7 %) et 68 au modèle 2.0.0 (22,3 %), latence moyenne 9,6 ms contre 29 ms.
