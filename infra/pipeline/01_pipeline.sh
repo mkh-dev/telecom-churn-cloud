@@ -89,7 +89,7 @@ cat <<FIN
 OK. À noter dans le README :
   Région ............ $LOC
   Stockage .......... $ST   (site : $WEB_ORIGIN)
-  Function App ...... https://$(az functionapp show -n "$FUNC" -g "$RG" --query defaultHostName -o tsv)
+  Function App ...... https://$(az functionapp show -n "$FUNC" -g "$RG" --query "properties.defaultHostName || defaultHostName" -o tsv)
   Cosmos DB ......... $COSMOS_EP
   API_URL ........... $API_URL   (relancer ce script quand l'API du membre 2 est en ligne)
 
