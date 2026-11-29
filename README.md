@@ -330,8 +330,12 @@ Après la soutenance : `az group delete -n "$RG" --yes` (budget).
 
 Les restrictions découvertes pendant le déploiement sont ajoutées ici et dans `docs/pipeline.md` §9.
 
+## Vidéo de démonstration
+
+Vidéo de 4 min 27 (MP4 1080p) remise avec les livrables, hors du dépôt. Diaporama des captures de
+`docs/captures/` commenté selon le script [`docs/video-demo.md`](docs/video-demo.md), avec une narration en
+synthèse vocale (voix française de Microsoft Edge).
+
 ## Sections à compléter
 
-- Captures sur les vraies données : tableau de bord, 3 requêtes KQL, alerte déclenchée, runs GitHub Actions (membre 4, après déploiement, liste dans `docs/captures/README.md`)
-- Vidéo de démonstration (membre 4, script dans `docs/video-demo.md`)
 - Rapport de coûts (membre 2)
