@@ -1,0 +1,513 @@
+{
+    "count": 13,
+    "generatedAt": "2026-11-29T14:34:00Z",
+    "items": [
+        {
+            "id": "clients_141827.csv_0x8DF4E23A3ED02D2",
+            "day": "2026-11-29",
+            "fileName": "clients_141827.csv",
+            "timestamp": "2026-11-29T14:18:30Z",
+            "nCustomers": 20,
+            "nHighRisk": 4,
+            "nMediumRisk": 4,
+            "nChurn": 7,
+            "churnRate": 0.35,
+            "avgProbability": 0.3622,
+            "topRisk": [
+                {
+                    "customerID": "2754-SDJRD",
+                    "churn_probability": 0.8175
+                },
+                {
+                    "customerID": "4706-AXVKM",
+                    "churn_probability": 0.814
+                },
+                {
+                    "customerID": "1379-FRVEB",
+                    "churn_probability": 0.8003
+                },
+                {
+                    "customerID": "4686-UXDML",
+                    "churn_probability": 0.7621
+                },
+                {
+                    "customerID": "4690-LLKUA",
+                    "churn_probability": 0.6254
+                }
+            ],
+            "modelVersion": "2.0.0",
+            "durationMs": 65.6,
+            "apiLatencyMs": 56,
+            "status": "ok",
+            "outputBlob": "output/clients_141827.csv_0x8DF4E23A3ED02D2.json"
+        },
+        {
+            "id": "clients_141818.csv_0x8DF4E239EA66842",
+            "day": "2026-11-29",
+            "fileName": "clients_141818.csv",
+            "timestamp": "2026-11-29T14:18:22Z",
+            "nCustomers": 20,
+            "nHighRisk": 4,
+            "nMediumRisk": 4,
+            "nChurn": 8,
+            "churnRate": 0.4,
+            "avgProbability": 0.4031,
+            "topRisk": [
+                {
+                    "customerID": "4706-AXVKM",
+                    "churn_probability": 0.8536
+                },
+                {
+                    "customerID": "2754-SDJRD",
+                    "churn_probability": 0.8531
+                },
+                {
+                    "customerID": "1379-FRVEB",
+                    "churn_probability": 0.8204
+                },
+                {
+                    "customerID": "4686-UXDML",
+                    "churn_probability": 0.8061
+                },
+                {
+                    "customerID": "2227-JRSJX",
+                    "churn_probability": 0.6985
+                }
+            ],
+            "modelVersion": "1.0.0",
+            "durationMs": 39.1,
+            "apiLatencyMs": 29.7,
+            "status": "ok",
+            "outputBlob": "output/clients_141818.csv_0x8DF4E239EA66842.json"
+        },
+        {
+            "id": "clients_141800.csv_0x8DF4E2395609490",
+            "day": "2026-11-29",
+            "fileName": "clients_141800.csv",
+            "timestamp": "2026-11-29T14:18:17Z",
+            "nCustomers": 20,
+            "nHighRisk": 4,
+            "nMediumRisk": 4,
+            "nChurn": 8,
+            "churnRate": 0.4,
+            "avgProbability": 0.4031,
+            "topRisk": [
+                {
+                    "customerID": "4706-AXVKM",
+                    "churn_probability": 0.8536
+                },
+                {
+                    "customerID": "2754-SDJRD",
+                    "churn_probability": 0.8531
+                },
+                {
+                    "customerID": "1379-FRVEB",
+                    "churn_probability": 0.8204
+                },
+                {
+                    "customerID": "4686-UXDML",
+                    "churn_probability": 0.8061
+                },
+                {
+                    "customerID": "2227-JRSJX",
+                    "churn_probability": 0.6985
+                }
+            ],
+            "modelVersion": "1.0.0",
+            "durationMs": 200.2,
+            "apiLatencyMs": 133.1,
+            "status": "ok",
+            "outputBlob": "output/clients_141800.csv_0x8DF4E2395609490.json"
+        },
+        {
+            "id": "clients_150831.csv_0x8DF4E2241435059",
+            "day": "2026-11-29",
+            "fileName": "clients_150831.csv",
+            "timestamp": "2026-11-29T14:08:46Z",
+            "nCustomers": 20,
+            "nHighRisk": 4,
+            "nMediumRisk": 4,
+            "nChurn": 8,
+            "churnRate": 0.4,
+            "avgProbability": 0.4031,
+            "topRisk": [
+                {
+                    "customerID": "4706-AXVKM",
+                    "churn_probability": 0.8536
+                },
+                {
+                    "customerID": "2754-SDJRD",
+                    "churn_probability": 0.8531
+                },
+                {
+                    "customerID": "1379-FRVEB",
+                    "churn_probability": 0.8204
+                },
+                {
+                    "customerID": "4686-UXDML",
+                    "churn_probability": 0.8061
+                },
+                {
+                    "customerID": "2227-JRSJX",
+                    "churn_probability": 0.6985
+                }
+            ],
+            "modelVersion": "1.0.0",
+            "durationMs": 137,
+            "apiLatencyMs": 66.3,
+            "status": "ok",
+            "outputBlob": "output/clients_150831.csv_0x8DF4E2241435059.json"
+        },
+        {
+            "id": "clients_150815.csv_0x8DF4E223787156E",
+            "day": "2026-11-29",
+            "fileName": "clients_150815.csv",
+            "timestamp": "2026-11-29T14:08:18Z",
+            "nCustomers": 20,
+            "nHighRisk": 4,
+            "nMediumRisk": 4,
+            "nChurn": 8,
+            "churnRate": 0.4,
+            "avgProbability": 0.4031,
+            "topRisk": [
+                {
+                    "customerID": "4706-AXVKM",
+                    "churn_probability": 0.8536
+                },
+                {
+                    "customerID": "2754-SDJRD",
+                    "churn_probability": 0.8531
+                },
+                {
+                    "customerID": "1379-FRVEB",
+                    "churn_probability": 0.8204
+                },
+                {
+                    "customerID": "4686-UXDML",
+                    "churn_probability": 0.8061
+                },
+                {
+                    "customerID": "2227-JRSJX",
+                    "churn_probability": 0.6985
+                }
+            ],
+            "modelVersion": "1.0.0",
+            "durationMs": 41,
+            "apiLatencyMs": 32.7,
+            "status": "ok",
+            "outputBlob": "output/clients_150815.csv_0x8DF4E223787156E.json"
+        },
+        {
+            "id": "clients_150744.csv_0x8DF4E2224A0DA7D",
+            "day": "2026-11-29",
+            "fileName": "clients_150744.csv",
+            "timestamp": "2026-11-29T14:08:05Z",
+            "nCustomers": 20,
+            "nHighRisk": 4,
+            "nMediumRisk": 4,
+            "nChurn": 8,
+            "churnRate": 0.4,
+            "avgProbability": 0.4031,
+            "topRisk": [
+                {
+                    "customerID": "4706-AXVKM",
+                    "churn_probability": 0.8536
+                },
+                {
+                    "customerID": "2754-SDJRD",
+                    "churn_probability": 0.8531
+                },
+                {
+                    "customerID": "1379-FRVEB",
+                    "churn_probability": 0.8204
+                },
+                {
+                    "customerID": "4686-UXDML",
+                    "churn_probability": 0.8061
+                },
+                {
+                    "customerID": "2227-JRSJX",
+                    "churn_probability": 0.6985
+                }
+            ],
+            "modelVersion": "1.0.0",
+            "durationMs": 162.9,
+            "apiLatencyMs": 72.9,
+            "status": "ok",
+            "outputBlob": "output/clients_150744.csv_0x8DF4E2224A0DA7D.json"
+        },
+        {
+            "id": "api_coupee_133616.csv_0x8DF4E1DBFE1BCED",
+            "day": "2026-11-29",
+            "fileName": "api_coupee_133616.csv",
+            "timestamp": "2026-11-29T13:37:05Z",
+            "nCustomers": 20,
+            "nHighRisk": 4,
+            "nMediumRisk": 4,
+            "nChurn": 8,
+            "churnRate": 0.4,
+            "avgProbability": 0.4031,
+            "topRisk": [
+                {
+                    "customerID": "4706-AXVKM",
+                    "churn_probability": 0.8536
+                },
+                {
+                    "customerID": "2754-SDJRD",
+                    "churn_probability": 0.8531
+                },
+                {
+                    "customerID": "1379-FRVEB",
+                    "churn_probability": 0.8204
+                },
+                {
+                    "customerID": "4686-UXDML",
+                    "churn_probability": 0.8061
+                },
+                {
+                    "customerID": "2227-JRSJX",
+                    "churn_probability": 0.6985
+                }
+            ],
+            "modelVersion": "1.0.0",
+            "durationMs": 128.8,
+            "apiLatencyMs": 117.2,
+            "status": "ok",
+            "outputBlob": "output/api_coupee_133616.csv_0x8DF4E1DBFE1BCED.json"
+        },
+        {
+            "id": "api_coupee_130348.csv_0x8DF4E193666AC19",
+            "day": "2026-11-29",
+            "fileName": "api_coupee_130348.csv",
+            "timestamp": "2026-11-29T13:24:34Z",
+            "nCustomers": 20,
+            "nHighRisk": 4,
+            "nMediumRisk": 4,
+            "nChurn": 8,
+            "churnRate": 0.4,
+            "avgProbability": 0.4031,
+            "topRisk": [
+                {
+                    "customerID": "4706-AXVKM",
+                    "churn_probability": 0.8536
+                },
+                {
+                    "customerID": "2754-SDJRD",
+                    "churn_probability": 0.8531
+                },
+                {
+                    "customerID": "1379-FRVEB",
+                    "churn_probability": 0.8204
+                },
+                {
+                    "customerID": "4686-UXDML",
+                    "churn_probability": 0.8061
+                },
+                {
+                    "customerID": "2227-JRSJX",
+                    "churn_probability": 0.6985
+                }
+            ],
+            "modelVersion": "1.0.0",
+            "durationMs": 131.1,
+            "apiLatencyMs": 59.7,
+            "status": "ok",
+            "outputBlob": "output/api_coupee_130348.csv_0x8DF4E193666AC19.json"
+        },
+        {
+            "id": "api_coupee_141946.csv_0x8DF4E1BF2710A09",
+            "day": "2026-11-29",
+            "fileName": "api_coupee_141946.csv",
+            "timestamp": "2026-11-29T13:23:39Z",
+            "nCustomers": 20,
+            "nHighRisk": 4,
+            "nMediumRisk": 4,
+            "nChurn": 8,
+            "churnRate": 0.4,
+            "avgProbability": 0.4031,
+            "topRisk": [
+                {
+                    "customerID": "4706-AXVKM",
+                    "churn_probability": 0.8536
+                },
+                {
+                    "customerID": "2754-SDJRD",
+                    "churn_probability": 0.8531
+                },
+                {
+                    "customerID": "1379-FRVEB",
+                    "churn_probability": 0.8204
+                },
+                {
+                    "customerID": "4686-UXDML",
+                    "churn_probability": 0.8061
+                },
+                {
+                    "customerID": "2227-JRSJX",
+                    "churn_probability": 0.6985
+                }
+            ],
+            "modelVersion": "1.0.0",
+            "durationMs": 191.7,
+            "apiLatencyMs": 109.4,
+            "status": "ok",
+            "outputBlob": "output/api_coupee_141946.csv_0x8DF4E1BF2710A09.json"
+        },
+        {
+            "id": "clients_125937.csv_0x8DF4E18A0C75A37",
+            "day": "2026-11-29",
+            "fileName": "clients_125937.csv",
+            "timestamp": "2026-11-29T12:59:53Z",
+            "nCustomers": 20,
+            "nHighRisk": 4,
+            "nMediumRisk": 4,
+            "nChurn": 8,
+            "churnRate": 0.4,
+            "avgProbability": 0.4031,
+            "topRisk": [
+                {
+                    "customerID": "4706-AXVKM",
+                    "churn_probability": 0.8536
+                },
+                {
+                    "customerID": "2754-SDJRD",
+                    "churn_probability": 0.8531
+                },
+                {
+                    "customerID": "1379-FRVEB",
+                    "churn_probability": 0.8204
+                },
+                {
+                    "customerID": "4686-UXDML",
+                    "churn_probability": 0.8061
+                },
+                {
+                    "customerID": "2227-JRSJX",
+                    "churn_probability": 0.6985
+                }
+            ],
+            "modelVersion": "1.0.0",
+            "durationMs": 162.4,
+            "apiLatencyMs": 86.2,
+            "status": "ok",
+            "outputBlob": "output/clients_125937.csv_0x8DF4E18A0C75A37.json"
+        },
+        {
+            "id": "clients_125927.csv_0x8DF4E189A92244E",
+            "day": "2026-11-29",
+            "fileName": "clients_125927.csv",
+            "timestamp": "2026-11-29T12:59:30Z",
+            "nCustomers": 20,
+            "nHighRisk": 4,
+            "nMediumRisk": 4,
+            "nChurn": 8,
+            "churnRate": 0.4,
+            "avgProbability": 0.4031,
+            "topRisk": [
+                {
+                    "customerID": "4706-AXVKM",
+                    "churn_probability": 0.8536
+                },
+                {
+                    "customerID": "2754-SDJRD",
+                    "churn_probability": 0.8531
+                },
+                {
+                    "customerID": "1379-FRVEB",
+                    "churn_probability": 0.8204
+                },
+                {
+                    "customerID": "4686-UXDML",
+                    "churn_probability": 0.8061
+                },
+                {
+                    "customerID": "2227-JRSJX",
+                    "churn_probability": 0.6985
+                }
+            ],
+            "modelVersion": "1.0.0",
+            "durationMs": 41.1,
+            "apiLatencyMs": 30.5,
+            "status": "ok",
+            "outputBlob": "output/clients_125927.csv_0x8DF4E189A92244E.json"
+        },
+        {
+            "id": "clients_125840.csv_0x8DF4E187EA7C86A",
+            "day": "2026-11-29",
+            "fileName": "clients_125840.csv",
+            "timestamp": "2026-11-29T12:59:00Z",
+            "nCustomers": 20,
+            "nHighRisk": 4,
+            "nMediumRisk": 4,
+            "nChurn": 8,
+            "churnRate": 0.4,
+            "avgProbability": 0.4031,
+            "topRisk": [
+                {
+                    "customerID": "4706-AXVKM",
+                    "churn_probability": 0.8536
+                },
+                {
+                    "customerID": "2754-SDJRD",
+                    "churn_probability": 0.8531
+                },
+                {
+                    "customerID": "1379-FRVEB",
+                    "churn_probability": 0.8204
+                },
+                {
+                    "customerID": "4686-UXDML",
+                    "churn_probability": 0.8061
+                },
+                {
+                    "customerID": "2227-JRSJX",
+                    "churn_probability": 0.6985
+                }
+            ],
+            "modelVersion": "1.0.0",
+            "durationMs": 127.6,
+            "apiLatencyMs": 70,
+            "status": "ok",
+            "outputBlob": "output/clients_125840.csv_0x8DF4E187EA7C86A.json"
+        },
+        {
+            "id": "clients_135418.csv_0x8DF4E17E4FB7DC9",
+            "day": "2026-11-29",
+            "fileName": "clients_135418.csv",
+            "timestamp": "2026-11-29T12:55:17Z",
+            "nCustomers": 20,
+            "nHighRisk": 4,
+            "nMediumRisk": 4,
+            "nChurn": 8,
+            "churnRate": 0.4,
+            "avgProbability": 0.4031,
+            "topRisk": [
+                {
+                    "customerID": "4706-AXVKM",
+                    "churn_probability": 0.8536
+                },
+                {
+                    "customerID": "2754-SDJRD",
+                    "churn_probability": 0.8531
+                },
+                {
+                    "customerID": "1379-FRVEB",
+                    "churn_probability": 0.8204
+                },
+                {
+                    "customerID": "4686-UXDML",
+                    "churn_probability": 0.8061
+                },
+                {
+                    "customerID": "2227-JRSJX",
+                    "churn_probability": 0.6985
+                }
+            ],
+            "modelVersion": "1.0.0",
+            "durationMs": 354.7,
+            "apiLatencyMs": 279.6,
+            "status": "ok",
+            "outputBlob": "output/clients_135418.csv_0x8DF4E17E4FB7DC9.json"
+        }
+    ]
+}
