@@ -39,6 +39,17 @@ fed() {
 fed github-production "repo:$REPO:environment:production"
 fed github-main "repo:$REPO:ref:refs/heads/main"
 
+# GitHub peut aussi présenter un sujet qui contient les identifiants NUMÉRIQUES du compte et du dépôt
+# (format « immuable ») : repo:<owner>@<owner_id>/<repo>@<repo_id>:environment:production.
+# Sans ces deux identifiants fédérés en plus, la connexion échoue avec AADSTS700213
+# (constaté le 29/11/2026 sur Deploy #7). On déclare donc les deux formats.
+REPO_IDS="${REPO_IDS:-$(curl -fsS "https://api.github.com/repos/$REPO" 2>/dev/null \
+  | jq -r '"\(.owner.login)@\(.owner.id)/\(.name)@\(.id)"' 2>/dev/null || true)}"
+REPO_IDS="${REPO_IDS:-mkh-dev@112271600/telecom-churn-cloud@1469901171}"   # valeur relevée le 29/11/2026
+echo "   format immuable : repo:$REPO_IDS"
+fed github-production-ids "repo:$REPO_IDS:environment:production"
+fed github-main-ids "repo:$REPO_IDS:ref:refs/heads/main"
+
 echo "== 3. Rôles (moindre privilège : limités au groupe de ressources du projet)"
 RG_ID=$(az group show -n "$RG" --query id -o tsv)
 ST_ID=$(az storage account show -g "$RG" -n "$ST" --query id -o tsv)

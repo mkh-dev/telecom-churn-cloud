@@ -278,7 +278,7 @@ Dans [`docs/kql/`](docs/kql/), une requête par fichier (portail > Application I
 3. **Répartition des codes HTTP et des erreurs** : `requests` par composant et `resultCode`, plus les erreurs
    du pipeline par type (`reasonCode` des rejets, `errorType` des échecs du worker).
 
-Bonus : latence du modèle par version (A/B 1.0.0 / 2.0.0). Captures : [`docs/captures/`](docs/captures/).
+Bonus : latence du modèle par version (A/B 1.0.0 / 2.0.0), voir [`docs/bonus-ab.md`](docs/bonus-ab.md) et [`infra/api/ab_test.sh`](infra/api/ab_test.sh). Captures : [`docs/captures/`](docs/captures/).
 
 ## 8. Déploiement pas à pas
 
