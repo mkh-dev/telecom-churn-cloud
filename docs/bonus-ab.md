@@ -51,6 +51,9 @@ lancer `stop` après la démonstration.
 
 ## Ce qu'on en conclut (à dire en soutenance)
 
+Mesuré en production le 29/11/2026 (captures 15 et 16) : 237 appels au modèle 1.0.0 (77,7 %) et 68 au
+modèle 2.0.0 (22,3 %) pour une cible de 80/20 ; latence moyenne du modèle 9,6 ms (1.0.0) contre 29 ms (2.0.0).
+
 Les deux modèles ont la même qualité (ROC-AUC 0,841 contre 0,840). La Random Forest est environ 5 fois plus
 lente et 1 700 fois plus lourde. Le test A/B confirme en production le choix de la régression logistique
 comme modèle principal : à qualité égale, elle coûte moins cher en calcul et elle est explicable.

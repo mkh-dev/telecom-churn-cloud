@@ -2,7 +2,9 @@
 
 Requête : `docs/kql/bonus-latence-ab.kql` — période : 7d
 
-| version | latence_moyenne_ms | appels |
-|---|---|---|
+| version | latence_moyenne_ms | appels | part_appels_pct |
+|---|---|---|---|
+| 1.0.0 | 9.9 | 238 | 77.8 |
+| 2.0.0 | 29 | 68 | 22.2 |
 
-0 ligne(s). Aucune donnée : déposer des fichiers puis relancer (délai d'ingestion 2 à 5 min).
+2 ligne(s).
