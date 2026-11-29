@@ -73,6 +73,9 @@ class Version(BaseModel):
     api_version: str
     model_version: str
     commit: str  # SHA court du commit de l'image (GIT_SHA, injecté par la CI) ; "dev" en local
+    # Bonus A/B (absents si le test A/B n'est pas actif)
+    ab_model_version: str | None = None
+    ab_weight: float | None = None
 
 
 class Metrics(BaseModel):
