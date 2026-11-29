@@ -77,8 +77,11 @@ jobs:
           SHORT="${SHA::7}"
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}/api:sha-${SHORT}"
           echo "Image : $IMAGE"
+          # Environnement Container Apps « express » : --revision-suffix est refusé
+          # (ExpressRevisionSuffixNotSupported). Le nom de révision est donc choisi par Azure ;
+          # le commit déployé se lit dans GET /version (GIT_SHA intégré à l'image).
           az containerapp update -g "${{ vars.AZURE_RG }}" -n "${{ vars.API_APP }}" \
-            --image "$IMAGE" --revision-suffix "sha-${SHORT}" -o none
+            --image "$IMAGE" -o none
           FQDN=$(az containerapp show -g "${{ vars.AZURE_RG }}" -n "${{ vars.API_APP }}" \
             --query properties.configuration.ingress.fqdn -o tsv)
           echo "url=https://$FQDN" >> "$GITHUB_OUTPUT"
