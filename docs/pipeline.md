@@ -112,11 +112,11 @@ Le fichier rejeté est copié dans `rejected/` avec la métadonnée `reason=<cod
 
 | Étape | Commande | Ce qu'on observe (capture) |
 |---|---|---|
-| 1. Couper l'API | `bash infra/pipeline/03_demo.sh api-coupee` (désactive l'ingress) | – |
+| 1. Couper l'API | `bash infra/pipeline/03_demo.sh api-coupee` (pointe `API_URL` de la Function App vers un hôte inexistant ; l'API elle-même n'est pas touchée) | – |
 | 2. Déposer un CSV valide | (fait par le script) | Le dispatcher l'accepte : le ticket est dans la file |
 | 3. Tentatives 1 à 5 | (~1 min) | App Insights : 5 lignes `WORKER_FAILED`, `attempt` de 1 à 5, `ApiError` |
 | 4. File poison | `bash infra/pipeline/03_demo.sh etat` | `inference-requests-poison : 1 message` |
-| 5. Rétablir l'API | (fait par le script) | `/health` répond de nouveau |
+| 5. Rétablir l'API | (fait par le script : `API_URL` remis à sa valeur) | – |
 | 6. Rejouer | `bash infra/pipeline/03_demo.sh rejouer` | Le fichier apparaît dans `output/` et dans le tableau de bord, sans doublon |
 
 Variante sans toucher à l'API : `bash infra/pipeline/03_demo.sh poison` dépose un message illisible, qui part dans la file poison après 5 `PoisonMessageError`.
@@ -223,18 +223,27 @@ traces
 | Event Grid créé avant le code | Échec de validation du point de terminaison | `02_eventgrid.sh` lancé après le premier déploiement |
 | Le propriétaire n'a pas de rôle de données sur le stockage | `AuthorizationPermissionMismatch` | Clé récupérée par ARM dans le script, jamais écrite ; rôles de données attribués à l'identité de la Function App |
 | Membres « Contributor » sur `rg-churn` seulement | `AuthorizationFailed ... Microsoft.EventGrid/register/action` ; attributions de rôles refusées | Ressources créées par le membre 3 (`01_pipeline.sh`) ; fournisseur Event Grid et rôles Blob/Queue confiés au propriétaire (`00_owner.sh`). Le rôle de données Cosmos DB, lui, passe avec Contributor |
+| Ingress désactivé puis réactivé sur l'environnement Container Apps **Express** `cae-churn` | `{"error":"Not found"}` (404) persistant alors que la révision est `Healthy` ; `revision restart` et `--revision-suffix` refusés (`ExpressRevisionSuffixNotSupported`) | Nouvelle révision forcée : `az containerapp update --image <même image> --set-env-vars ROUTE_REFRESH=<date>`. Le scénario « API coupée » ne touche plus l'API (il modifie `API_URL` de la Function App) |
 | Application Insights non créé par `az functionapp create` | `Error while trying to create and configure an Application Insights` | Normal : `appi-churn` est créé et branché par `infra/monitoring.sh` (membre 4) |
 | ... | ... | ... |
 
-## État du déploiement (28/11/2026)
+## État du déploiement (29/11/2026)
 
 | Ressource | État |
 |---|---|
-| Cosmos DB `cosmos-churn` (Free Tier), base `pipeline`, conteneur `inferences` (`/day`) | créé |
-| Stockage `stchurnpipe` : `input`, `output`, `rejected`, `models`, files `inference-requests` (+ `-poison`), site `$web` | créé |
-| Function App `func-churn` (Flex Consumption, Python 3.12) : `dispatcher`, `worker`, `recent` | déployée ; `GET /api/recent` répond 200 depuis Cosmos DB |
-| Rôle de données Cosmos DB de l'identité | attribué |
-| Rôles Blob/Queue de l'identité, fournisseur `Microsoft.EventGrid`, abonnement Event Grid | **en attente du propriétaire** : `bash infra/pipeline/00_owner.sh` |
+| Cosmos DB `cosmos-churn` (Free Tier), base `pipeline`, conteneur `inferences` (`/day`) | en ligne |
+| Stockage `stchurnpipe` : `input`, `output`, `rejected`, `models`, files `inference-requests` (+ `-poison`), site `$web` | en ligne |
+| Function App `func-churn` (Flex Consumption, Python 3.12) : `dispatcher`, `worker`, `recent` | en ligne |
+| Rôles de l'identité (Blob, Queue, Cosmos DB), fournisseur Event Grid, abonnement `blob-to-dispatcher` | faits (`00_owner.sh`, membre 2) |
+
+Scénarios de démonstration exécutés le 29/11/2026 (`infra/pipeline/03_demo.sh`) :
+
+| Scénario | Résultat observé |
+|---|---|
+| Fichier valide (×3) | Résultat dans `output/` et Cosmos DB en **5 à 15 s** ; 20 clients, 4 à risque élevé, modèle 1.0.0, traitement de 41 à 162 ms |
+| Fichiers invalides | `image.png` → `bad_extension`, `clients_colonnes_manquantes.csv` → `bad_schema` (colonnes listées), `clients_latin1.csv` → `bad_encoding` ; copiés dans `rejected/` avec leur `.reason.json` |
+| Message empoisonné | 5 tentatives, puis `inference-requests-poison` |
+| API coupée | Fichier valide déposé pendant la panne → 5 échecs → file poison ; après rétablissement, rejoué → traité une seule fois (Cosmos DB : 1 document, pas de doublon) |
 
 ## 10. Preuves « terminé » (section 4.3 du sujet) et captures à faire
 

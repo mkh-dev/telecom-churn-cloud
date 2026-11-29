@@ -43,12 +43,20 @@ case "${1:-}" in
       --content "$(printf 'ceci n est pas un ticket' | base64)" -o none
     echo "message empoisonné envoyé ; ~1 min (5 essais x 10 s de visibilité)"; sleep 75; etat ;;
   api-coupee)
-    echo "1) Coupure de l'API (ingress désactivé)"
-    az containerapp ingress disable -n "$API_APP" -g "$RG" -o none
+    # On NE TOUCHE PAS à l'API du membre 2 : sur un environnement Container Apps « Express »,
+    # désactiver puis réactiver l'ingress casse le routage (404 « Not found » persistant,
+    # réparé seulement par une nouvelle révision). On simule la panne côté Function App
+    # en pointant API_URL vers un hôte inexistant, puis on remet la vraie valeur.
+    ORIG=$(az functionapp config appsettings list -n "$FUNC" -g "$RG" --query "[?name=='API_URL'].value" -o tsv)
+    [ -n "$ORIG" ] || { echo "API_URL introuvable sur $FUNC"; exit 1; }
+    echo "1) Panne simulée : API_URL -> https://api-coupee.invalid (valeur d'origine : $ORIG)"
+    az functionapp config appsettings set -n "$FUNC" -g "$RG" --settings "API_URL=https://api-coupee.invalid" -o none
+    sleep 30   # redémarrage de la Function App
     up "$SAMPLES/clients_valide.csv" "api_coupee_$(date +%H%M%S).csv"
     echo "2) Attente des 5 tentatives..."; sleep 90; etat
-    echo "3) Rétablissement de l'API"
-    az containerapp ingress enable -n "$API_APP" -g "$RG" --type external --target-port 8000 --transport auto -o none ;;
+    echo "3) Rétablissement : API_URL -> $ORIG"
+    az functionapp config appsettings set -n "$FUNC" -g "$RG" --settings "API_URL=$ORIG" -o none
+    echo "Ensuite : bash infra/pipeline/03_demo.sh rejouer" ;;
   rejouer)
     # Après correction : on vide la file poison vers la file principale (traitement idempotent)
     while :; do
