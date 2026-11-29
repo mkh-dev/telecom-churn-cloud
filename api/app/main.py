@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import random
 import threading
 import time
 from contextlib import asynccontextmanager
@@ -20,6 +21,11 @@ from app.settings import Settings
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s : %(message)s")
 logger = logging.getLogger("churn-api")
+
+
+def _ab_draw() -> float:
+    """Tirage au sort de l'A/B (isolé pour pouvoir le remplacer dans les tests)."""
+    return random.random()
 
 
 class CallStats:
@@ -70,6 +76,18 @@ async def lifespan(app: FastAPI):
     except Exception:
         # L'API démarre quand même : /health renvoie 503 et la sonde readiness bloque le trafic
         logger.exception("Impossible de charger le modèle %s", settings.model_path)
+
+    # Bonus A/B : second modèle servi à AB_WEIGHT des requêtes (l'environnement Container Apps « express »
+    # n'accepte qu'une seule révision active, le partage du trafic se fait donc dans l'API)
+    app.state.model_b = None
+    if settings.ab_model_path and settings.ab_weight > 0:
+        try:
+            app.state.model_b = ChurnModel.load(settings.ab_model_path, settings.ab_model_version)
+            logger.info(
+                "A/B actif : modèle %s pour %.0f %% des requêtes", settings.ab_model_version, settings.ab_weight * 100
+            )
+        except Exception:
+            logger.exception("A/B désactivé : impossible de charger %s", settings.ab_model_path)
     yield
 
 
@@ -93,6 +111,9 @@ def predict(body: PredictRequest, request: Request) -> PredictResponse:
     if model is None:
         state.stats.record_error()
         raise HTTPException(status_code=503, detail="Modèle non chargé")
+    model_b: ChurnModel | None = getattr(state, "model_b", None)
+    if model_b is not None and _ab_draw() < state.settings.ab_weight:
+        model = model_b
 
     t0 = time.perf_counter()
     try:
@@ -130,12 +151,16 @@ def health(request: Request):
     return Health(status="ok", model_loaded=True, model_load_time_ms=round(model.load_time_ms, 2))
 
 
-@app.get("/version", response_model=Version)
+@app.get("/version", response_model=Version, response_model_exclude_none=True)
 def version(request: Request) -> Version:
+    settings = request.app.state.settings
+    ab_active = getattr(request.app.state, "model_b", None) is not None
     return Version(
         api_version=__version__,
-        model_version=request.app.state.settings.model_version,
+        model_version=settings.model_version,
         commit=os.getenv("GIT_SHA") or "dev",
+        ab_model_version=settings.ab_model_version if ab_active else None,
+        ab_weight=settings.ab_weight if ab_active else None,
     )
 
 

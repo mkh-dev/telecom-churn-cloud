@@ -112,17 +112,17 @@ curl -s $URL/metrics
 
 ## Bonus A/B
 
-Le code ne change pas : `model-1.0.0` (régression logistique) et `model-2.0.0` (Random Forest) sont tous
-les deux dans l'image (`/app/models/`), seule la révision change. Testé en local : les deux conteneurs sont
-`healthy` et répondent en moins de 0,1 s pour 1 000 clients.
+L'environnement `cae-churn` est de type **express** : il n'accepte qu'une seule révision active
+(`ExpressMultiRevisionModeNotSupported`), donc pas de partage du trafic entre révisions. Le partage se fait
+**dans l'API** (version 0.4.0 et plus) : elle charge aussi le modèle B et tire au sort pour chaque requête.
 
 ```bash
-az containerapp revision set-mode -g <rg> -n <app> --mode multiple
-az containerapp update -g <rg> -n <app> --revision-suffix modelb \
-  --set-env-vars MODEL_PATH=/app/models/model-2.0.0.joblib MODEL_VERSION=2.0.0
-az containerapp ingress traffic set -g <rg> -n <app> \
-  --revision-weight <app>--<suffixe-révision-A>=80 <app>--modelb=20
+source infra/pipeline/env.sh
+bash infra/api/ab_test.sh start   # AB_MODEL_PATH=/app/models/model-2.0.0.joblib, AB_WEIGHT=0.2
+bash infra/api/ab_test.sh check   # 100 appels : nombre de réponses par modèle
+bash infra/api/ab_test.sh stop    # retire les deux variables
 ```
 
-Comparer ensuite les révisions dans Application Insights avec la dimension `model_version` des
-métriques `churn_customers_scored` et `churn_model_latency_ms`, ou avec `model_version` dans les réponses.
+`GET /version` affiche `ab_model_version` et `ab_weight` quand l'A/B est actif. Comparer ensuite les modèles
+dans Application Insights avec la dimension `model_version` des métriques `churn_customers_scored` et
+`churn_model_latency_ms`. Détails : [`docs/bonus-ab.md`](../../docs/bonus-ab.md).

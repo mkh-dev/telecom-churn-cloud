@@ -11,21 +11,25 @@ On compare ensuite leurs résultats et leurs latences sur du vrai trafic, sans r
 ## Comment ça marche
 
 - Les deux fichiers sont déjà dans l'image Docker de l'API (`/app/models/`).
-- Azure Container Apps passe en mode **plusieurs révisions** : la révision A charge le modèle 1.0.0, la
-  révision B (suffixe `modelb`) charge le modèle 2.0.0 grâce aux variables `MODEL_PATH` et `MODEL_VERSION`.
-- L'entrée HTTP de l'application répartit le trafic : 80 % vers A, 20 % vers B.
-- Chaque réponse de `POST /predict` contient `model_version`, et les métriques envoyées à Application
-  Insights portent la dimension `model_version` : on sait toujours quel modèle a répondu.
+- L'environnement Container Apps du projet est de type **express** : il n'accepte qu'une seule révision
+  active, donc pas de partage du trafic entre deux révisions (erreur `ExpressMultiRevisionModeNotSupported`,
+  constatée le 29/11/2026).
+- Le partage se fait donc **dans l'API** (version 0.4.0) : avec `AB_MODEL_PATH` et `AB_WEIGHT=0.2`, elle charge
+  aussi le modèle B et, pour chaque requête, tire au sort : 20 % des lots sont prédits par le modèle B.
+- Chaque réponse de `POST /predict` contient `model_version`, `GET /version` affiche `ab_model_version` et
+  `ab_weight`, et les métriques envoyées à Application Insights portent la dimension `model_version`.
+- Sans ces variables, l'API se comporte exactement comme avant (un seul modèle).
 
 ## Lancer le test
 
-Dans le Cloud Shell d'Azure (rôle Contributor sur `rg-churn` suffisant), à la racine du dépôt :
+Dans le Cloud Shell d'Azure (rôle Contributor sur `rg-churn` suffisant), à la racine du dépôt, une fois
+l'image de l'API 0.4.0 déployée :
 
 ```bash
 source infra/pipeline/env.sh
-bash infra/api/ab_test.sh start   # crée la révision B, répartit 80/20
+bash infra/api/ab_test.sh start   # active l'A/B : 20 % des requêtes sur le modèle B
 bash infra/api/ab_test.sh check   # 100 appels à /predict : nombre de réponses par modèle
-bash infra/api/ab_test.sh stop    # 100 % sur A, retour à une seule révision
+bash infra/api/ab_test.sh stop    # désactive l'A/B : 100 % sur le modèle A
 ```
 
 Exemple de sortie attendue pour `check` (la répartition exacte varie un peu, c'est aléatoire) :
@@ -35,12 +39,12 @@ Exemple de sortie attendue pour `check` (la répartition exacte varie un peu, c'
    modèle 2.0.0    :  19 réponses (19 %)
 ```
 
-**Avant un nouveau déploiement automatique, lancer `stop`** : en mode « plusieurs révisions », une
-nouvelle révision créée par GitHub Actions ne reçoit pas de trafic.
+Les variables restent en place lors des déploiements automatiques (seule l'image change) : penser à
+lancer `stop` après la démonstration.
 
 ## Preuves à garder
 
-1. La sortie de `ab_test.sh start` (tableau du trafic 80/20) : `docs/captures/14-ab-trafic.txt`.
+1. La sortie de `ab_test.sh start` (`/version` avec `ab_weight`) : `docs/captures/14-ab-activation.txt`.
 2. La sortie de `ab_test.sh check` : `docs/captures/15-ab-repartition.txt`.
 3. La requête [`docs/kql/bonus-latence-ab.kql`](kql/bonus-latence-ab.kql) dans Application Insights :
    latence moyenne et nombre d'appels par version, capture `docs/captures/16-ab-kql.png`.
