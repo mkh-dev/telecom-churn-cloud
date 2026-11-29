@@ -1,0 +1,6 @@
+# Bonus A/B — activation (Cloud Shell, 29/11/2026 vers 15 h 10, heure de Paris)
+$ source infra/pipeline/env.sh && bash infra/api/ab_test.sh start
+== Activation de l'A/B : /app/models/model-2.0.0.joblib pour 0.2 des requêtes
+== /version
+{"api_version":"0.4.0","model_version":"1.0.0","commit":"b691031","ab_model_version":"2.0.0","ab_weight":0.2}
+OK. Lancer maintenant : bash infra/api/ab_test.sh check
