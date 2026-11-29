@@ -1,9 +1,14 @@
 // Application Insights > Journaux (période : 24 heures ou 7 jours). Sources : voir README.md de ce dossier.
 // =============================================================================================
-// Bonus — latence du modèle par version (A/B 1.0.0 / 2.0.0), métrique pipeline.model_latency_ms
+// Bonus A/B : latence du modèle et part des appels par version (1.0.0 / 2.0.0)
+// Métrique churn_model_latency_ms envoyée par l'API (dimension model_version), AB_WEIGHT = 0.2
 // =============================================================================================
 customMetrics
-| where timestamp > ago(7d)
-| where name == "pipeline.model_latency_ms"
+| where timestamp > ago(1h)
+| where name == "churn_model_latency_ms"
 | extend version = tostring(customDimensions.model_version)
 | summarize latence_moyenne_ms = round(sum(valueSum) / sum(valueCount), 1), appels = sum(valueCount) by version
+| extend part_appels_pct = round(100.0 * appels / toscalar(customMetrics
+    | where timestamp > ago(1h) and name == "churn_model_latency_ms"
+    | summarize sum(valueCount)), 1)
+| order by version asc
