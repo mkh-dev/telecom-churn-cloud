@@ -1,3 +1,3 @@
 """API d'inférence du churn télécom (membre 2)."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
