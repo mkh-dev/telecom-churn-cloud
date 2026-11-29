@@ -135,7 +135,7 @@ jobs:
 
       - name: Vérification de /api/recent
         run: |
-          HOST=$(az functionapp show -g "${{ vars.AZURE_RG }}" -n "${{ vars.FUNC_APP }}" --query defaultHostName -o tsv)
+          HOST=$(az functionapp show -g "${{ vars.AZURE_RG }}" -n "${{ vars.FUNC_APP }}" --query "properties.defaultHostName || defaultHostName" -o tsv)
           for i in $(seq 1 24); do
             CODE=$(curl -s -o /tmp/recent.json -w "%{http_code}" --max-time 15 "https://$HOST/api/recent?limit=1" || true)
             if [ "$CODE" = "200" ]; then
@@ -167,7 +167,7 @@ jobs:
 
       - name: Configuration de production (config.js)
         run: |
-          HOST=$(az functionapp show -g "${{ vars.AZURE_RG }}" -n "${{ vars.FUNC_APP }}" --query defaultHostName -o tsv)
+          HOST=$(az functionapp show -g "${{ vars.AZURE_RG }}" -n "${{ vars.FUNC_APP }}" --query "properties.defaultHostName || defaultHostName" -o tsv)
           cat > web/config.js <<EOF
           // Généré par deploy.yml (commit ${SHA::7})
           window.DASHBOARD_CONFIG = {

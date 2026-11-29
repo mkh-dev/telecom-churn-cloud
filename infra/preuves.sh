@@ -41,7 +41,7 @@ if [ -n "$API_FQDN" ]; then
 else ko "API" "Container App $API_APP introuvable dans $RG"; fi
 
 echo "== 2. /api/recent (Function App) et tableau de bord"
-FUNC_HOST=$(az functionapp show -g "$RG" -n "$FUNC" --query defaultHostName -o tsv 2>/dev/null)
+FUNC_HOST=$(az functionapp show -g "$RG" -n "$FUNC" --query "properties.defaultHostName || defaultHostName" -o tsv 2>/dev/null)
 if [ -n "$FUNC_HOST" ]; then
   curl -s --max-time 40 "https://$FUNC_HOST/api/recent?limit=20" | python3 -m json.tool > "$OUT/api-recent.json" \
     && ok "api-recent.json" || ko "/api/recent" "réponse non JSON"
