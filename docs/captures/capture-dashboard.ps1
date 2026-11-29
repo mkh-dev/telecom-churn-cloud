@@ -59,7 +59,9 @@ $server = Start-Job -ArgumentList $html, $port -ScriptBlock {
   $l.Stop()
 }
 Start-Sleep -Seconds 2
-Save-Shot "http://127.0.0.1:$port/" "03-dashboard-mobile.png" "600,2600"
+# Le site (autre origine) tourne sinon dans un processus à part, que --virtual-time-budget n'attend pas :
+# la capture partait avant la réponse de /api/recent (cartes vides). On garde le cadre dans le même processus.
+Save-Shot "http://127.0.0.1:$port/" "03-dashboard-mobile.png" "600,2600" @("--disable-site-isolation-trials", "--disable-features=IsolateOrigins,site-per-process")
 Wait-Job $server -Timeout 40 | Out-Null; Remove-Job $server -Force
 $mobile = Join-Path $dir "03-dashboard-mobile.png"
 if (Test-Path $mobile) {

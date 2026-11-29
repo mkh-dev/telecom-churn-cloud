@@ -73,9 +73,19 @@ class _Metrics:
             self.rejected = meter.create_counter(
                 "pipeline.rejected", unit="1", description="Fichiers rejetés par le dispatcher"
             )
+            self._provider = metrics.get_meter_provider()
             self.enabled = True
         except Exception:  # la télémétrie ne doit jamais casser le pipeline
             log.exception("Télémétrie OpenTelemetry désactivée")
+
+    def _flush(self) -> None:
+        # Les métriques partent toutes les 60 s. Sur Flex Consumption, l'instance du worker
+        # (déclenché par la file) peut s'arrêter avant : sans envoi forcé, pipeline.inferences
+        # et pipeline.model_latency_ms n'arrivaient jamais dans customMetrics.
+        try:
+            self._provider.force_flush(timeout_millis=5000)
+        except Exception:
+            log.warning("Envoi forcé des métriques impossible", exc_info=True)
 
     def done(self, m: dict) -> None:
         if self.enabled:
@@ -84,10 +94,12 @@ class _Metrics:
             self.customers.add(m["rows"], attrs)
             self.latency.record(m["apiLatencyMs"], attrs)
             self.duration.record(m["durationMs"], attrs)
+            self._flush()
 
     def error(self, kind: str) -> None:
         if self.enabled:
             self.errors.add(1, {"error_type": kind})
+            self._flush()
 
     def reject(self, code: str) -> None:
         if self.enabled:
