@@ -3,6 +3,11 @@
 Texte prêt à lire (environ 680 mots, soit 4 min 40 à un débit normal) et ce qu'il faut montrer à l'écran.
 Les passages entre crochets sont des actions, pas du texte à lire.
 
+> **Version remise** : diaporama de 4 min 27 (MP4 1080p) remis avec les livrables, hors du dépôt. Il reprend
+> ce texte, adapté à des captures (« un fichier est déposé » au lieu de « je dépose »), sur les captures 02 à 11
+> de `docs/captures/` et quatre diapositives (titre, architecture, modèle, coûts). Narration en synthèse vocale
+> (voix française « Denise » de Microsoft Edge).
+
 ## 1. Préparer (30 min avant)
 
 **Outils**, sans rien installer : *Outil Capture d'écran* de Windows 11 (`Win + Maj + R`, mode vidéo) pour

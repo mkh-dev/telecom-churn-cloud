@@ -1,0 +1,5 @@
+Fonction               Declencheur
+---------------------  ----------------
+func-churn/dispatcher  eventGridTrigger
+func-churn/recent      httpTrigger
+func-churn/worker      queueTrigger
