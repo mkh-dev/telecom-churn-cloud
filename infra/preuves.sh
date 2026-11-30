@@ -20,6 +20,12 @@ az config set extension.use_dynamic_install=yes_without_prompt -o none 2>/dev/nu
 NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 ok() { echo "   OK  $1"; }
 ko() { echo "   --  $1 : $2"; }
+# Portable Linux / Cloud Shell / Git Bash sous Windows (où python3 n'existe pas et où le Python Windows
+# ne sait pas lire /tmp ni /c/... : on lui passe des chemins C:/... via cygpath).
+PY=$(command -v python3 || command -v python)
+export PYTHONUTF8=1 PYTHONIOENCODING=utf-8   # accents (« élevé ») corrects sous Windows
+TMPD=$(mktemp -d); trap 'rm -rf "$TMPD"' EXIT
+wp() { if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else printf '%s' "$1"; fi; }
 
 echo "== 1. API (Container Apps)"
 API_FQDN=$(az containerapp show -g "$RG" -n "$API_APP" --query properties.configuration.ingress.fqdn -o tsv 2>/dev/null)
@@ -33,9 +39,9 @@ if [ -n "$API_FQDN" ]; then
       curl -s --max-time 40 "$API/$p"; echo; echo '```'
     done
     echo; echo "## POST /predict (api/dev/sample_request.json)"; echo '```'
-    curl -s --max-time 40 -o /tmp/predict.json -w "HTTP %{http_code} en %{time_total} s\n" \
-      -X POST "$API/predict" -H 'Content-Type: application/json' -d @"$ROOT/api/dev/sample_request.json"
-    python3 -c "import json;d=json.load(open('/tmp/predict.json'));print('model_version',d['model_version'],'| latency_ms',d['latency_ms']);[print(p) for p in d['predictions'][:3]]"
+    curl -s --max-time 40 -o "$(wp "$TMPD/predict.json")" -w "HTTP %{http_code} en %{time_total} s\n" \
+      -X POST "$API/predict" -H 'Content-Type: application/json' --data-binary @"$(wp "$ROOT/api/dev/sample_request.json")"
+    "$PY" -c "import json,sys;d=json.load(open(sys.argv[1],encoding='utf-8'));print('model_version',d['model_version'],'| latency_ms',d['latency_ms']);[print(p) for p in d['predictions'][:3]]" "$(wp "$TMPD/predict.json")"
     echo '```'
   } > "$OUT/api.md" && ok "api.md"
 else ko "API" "Container App $API_APP introuvable dans $RG"; fi
@@ -43,9 +49,9 @@ else ko "API" "Container App $API_APP introuvable dans $RG"; fi
 echo "== 2. /api/recent (Function App) et tableau de bord"
 FUNC_HOST=$(az functionapp show -g "$RG" -n "$FUNC" --query "properties.defaultHostName || defaultHostName" -o tsv 2>/dev/null)
 if [ -n "$FUNC_HOST" ]; then
-  curl -s --max-time 40 "https://$FUNC_HOST/api/recent?limit=20" | python3 -m json.tool > "$OUT/api-recent.json" \
+  curl -s --max-time 40 "https://$FUNC_HOST/api/recent?limit=20" | "$PY" -m json.tool --no-ensure-ascii > "$OUT/api-recent.json" \
     && ok "api-recent.json" || ko "/api/recent" "réponse non JSON"
-  az functionapp function list -g "$RG" -n "$FUNC" --query "[].{fonction:name, declencheur:config.bindings[0].type}" -o table \
+  az functionapp function list -g "$RG" -n "$FUNC" --query "[].{fonction:name, declencheur:config.bindings[?ends_with(type, 'Trigger')].type | [0]}" -o table \
     > "$OUT/functions.txt" 2>&1 && ok "functions.txt"
 else ko "Function App" "$FUNC introuvable dans $RG"; fi
 WEB=$(az storage account show -g "$RG" -n "$ST" --query primaryEndpoints.web -o tsv 2>/dev/null)
@@ -75,12 +81,17 @@ echo "== 3. Stockage : output/, rejected/, files d'attente"
 echo "== 4. Requêtes KQL (Application Insights $AI)"
 kql() {  # fichier.kql période sortie titre
   az monitor app-insights query -g "$RG" --app "$AI" --offset "$2" \
-    --analytics-query "$(grep -v '^ *//' "$KQL/$1")" -o json > /tmp/kql.json 2>/tmp/kql.err \
-  || { ko "$1" "$(head -c 200 /tmp/kql.err)"; return; }
-  python3 - "$4" "$1" "$2" > "$OUT/$3" <<'PY'
+    --analytics-query "$(grep -v '^ *//' "$KQL/$1")" -o json > "$TMPD/kql.json" 2>"$TMPD/kql.err" \
+  || { ko "$1" "$(head -c 200 "$TMPD/kql.err")"; return; }
+  PYTHONIOENCODING=utf-8 "$PY" - "$4" "$1" "$2" "$(wp "$TMPD/kql.json")" > "$OUT/$3" <<'PY'
 import json, sys
-title, src, period = sys.argv[1:4]
-t = json.load(open("/tmp/kql.json"))["tables"][0]
+title, src, period, path = sys.argv[1:5]
+raw = open(path, "rb").read()
+try:
+    text = raw.decode("utf-8")
+except UnicodeDecodeError:  # az sous Windows écrit dans l'encodage de la console (cp1252)
+    text = raw.decode("cp1252")
+t = json.loads(text)["tables"][0]
 cols = [c["name"] for c in t["columns"]]
 print(f"# {title}\n\nRequête : `docs/kql/{src}` — période : {period}\n")
 print("| " + " | ".join(cols) + " |"); print("|" + "---|" * len(cols))
