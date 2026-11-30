@@ -220,3 +220,19 @@ def test_ab_split_is_close_to_weight(monkeypatch, sample_customers):
         versions = [c.post("/predict", json={"customers": sample_customers}).json()["model_version"] for _ in range(20)]
     assert versions.count("2.0.0") == 8  # tirages < 0.2 : 0.1 et 0.15, 4 fois chacun
     assert versions.count("1.0.0") == 12
+
+
+# --- Journaux du SDK Azure ---------------------------------------------------------------------------
+
+
+def test_sdk_logs_are_quieted_but_api_logs_are_not():
+    import logging
+
+    from app import telemetry
+
+    telemetry.quiet_sdk_logs()
+    for name in telemetry.SDK_LOGGERS:
+        assert not logging.getLogger(name).isEnabledFor(logging.INFO), name
+        assert logging.getLogger(name).isEnabledFor(logging.WARNING), name
+    # Les journaux de l'API gardent leur niveau
+    assert logging.getLogger("churn-api").getEffectiveLevel() == logging.getLogger().getEffectiveLevel()
