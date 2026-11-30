@@ -33,4 +33,6 @@ Format PNG, nom `NN-sujet.png`. Masquer clés, chaînes de connexion, adresses e
 | `14-ab-activation.txt` | Bonus A/B : `ab_test.sh start` (`/version` avec `ab_weight`) (membre 1) | fait |
 | `15-ab-repartition.txt` | Bonus A/B : `ab_test.sh check`, répartition sur 100 appels (membre 1) | fait |
 | `16-ab-kql.png` | Bonus A/B : latence et part des appels par version dans Application Insights (membre 1) | fait |
+| `17-ml-courbe-roc.png` | Modèle : courbes ROC de la régression logistique (AUC 0,841) et de la Random Forest (0,840) sur le jeu de test (membre 1, `python model/figures.py`) | fait |
+| `18-ml-matrice-confusion.png` | Modèle retenu 1.0.0 : matrice de confusion au seuil 0,5 (293 départs détectés sur 374, 81 ratés) (membre 1) | fait |
 | `19-couts-reels-30-11.png` | Cost Analysis du groupe `rg-churn` au 30/11 : 0,08 € cumulés, détail par service (rapport de coûts) | fait |
