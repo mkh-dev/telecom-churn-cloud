@@ -341,4 +341,4 @@ synthèse vocale (voix française de Microsoft Edge).
 
 ## Sections à compléter
 
-- Rapport de coûts (membre 2)
+- Rapport de coûts : relevé à J15 (≈ 08/12) filtré sur `projet=dscc`, puis preuve de suppression après la soutenance ([`docs/rapport-couts.md`](docs/rapport-couts.md))
