@@ -59,6 +59,9 @@ L'accuracy seule est trompeuse : la référence naïve obtient 73,5 % d'accuracy
 Les deux modèles détectent environ 78 % des clients qui partent (rappel). La régression logistique est retenue :
 meilleure ROC-AUC (à égalité ou presque avec la Random Forest), plus légère et ses coefficients sont explicables.
 
+Figures (régénérées par `python model/figures.py`) : [courbe ROC](docs/captures/17-ml-courbe-roc.png) et
+[matrice de confusion du modèle retenu](docs/captures/18-ml-matrice-confusion.png).
+
 Version retenue : `model-1.0.0.joblib`, environ 3 Ko (limite : 100 Mo), 16 ms pour prédire un lot de 1 000 clients sur CPU (limite : 1 s).
 
 ## 2. Architecture et région (membre 2)
