@@ -33,3 +33,4 @@ Format PNG, nom `NN-sujet.png`. Masquer clés, chaînes de connexion, adresses e
 | `14-ab-activation.txt` | Bonus A/B : `ab_test.sh start` (`/version` avec `ab_weight`) (membre 1) | fait |
 | `15-ab-repartition.txt` | Bonus A/B : `ab_test.sh check`, répartition sur 100 appels (membre 1) | fait |
 | `16-ab-kql.png` | Bonus A/B : latence et part des appels par version dans Application Insights (membre 1) | fait |
+| `19-couts-reels-30-11.png` | Cost Analysis du groupe `rg-churn` au 30/11 : 0,08 € cumulés, détail par service (rapport de coûts) | fait |
