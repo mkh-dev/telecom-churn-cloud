@@ -7,6 +7,8 @@ Une ligne par séance de travail. Total visé : environ 12 h par membre.
 | 2026-11-24 | Malek Khelil (membre 1) | Lancement : cahier des charges, création du dépôt GitHub, contrats d'interface, structure du projet | 1 h | Dépôt Azure for Students non encore choisi |
 | 2026-11-24 | Malek Khelil (membre 1) | Modèle : préparation, entraînement LogReg (v1) et Random Forest (v2), évaluation, tests, fiche de soutenance | 1 h 15 | Versions de bibliothèques à aligner avec l'API (membre 2) |
 | 2026-11-24 | Malek Khelil (membre 1) | Intégration de l'équipe : relecture et fusion des PR #7 à #13, schéma d'architecture, fins de ligne identiques Windows/Linux (.gitattributes), vérification du projet dans VS Code | 1 h 15 | PR #3 fermée après la réécriture de l'historique (rouverte en #6) |
+| 2026-11-24 | Malek Khelil (membre 1) | Étude du sujet et des rôles des 4 membres, compréhension du modèle livré (dataset IBM Telco, préparation, ROC-AUC, rappel, seuil, choix LogReg contre Random Forest) | 1 h 15 | — |
+| 2026-11-27 | Malek Khelil (membre 1) | Organisation de l'accès Azure de l'équipe avec le membre 2 (rôle Contributor sur rg-churn plutôt que partage d'identifiants), suivi de l'avancement des membres | 30 min | Le propriétaire de l'abonnement ne souhaitait pas partager ses identifiants |
 | 2026-11-29 | Malek Khelil (membre 1) | Diagnostic de l'échec de Deploy (AADSTS700213, sujet OIDC au format immuable), première tentative d'A/B par révisions dans le Cloud Shell | 30 min | ExpressMultiRevisionModeNotSupported |
 | 2026-11-29 | Malek Khelil (membre 1) | Bonus A/B dans l'API 0.4.0 (AB_MODEL_PATH, AB_WEIGHT, 3 tests), infra/api/ab_test.sh, correctif OIDC (format immuable des sujets GitHub, 2 identifiants fédérés), PR #15 | 1 h | Environnement Container Apps express : une seule révision active (ExpressMultiRevisionModeNotSupported), A/B déplacé dans l'API |
 | 2026-11-29 | Malek Khelil (membre 1) | Deploy corrigé (sans --revision-suffix, nom d'hôte lu dans properties.defaultHostName, config.js du tableau de bord), environnement GitHub « production » limité à main, fusion des PR #16 à #18, PR #17 | 30 min | Tableau de bord en ligne cassé quelques minutes (adresse d'API vide) |
@@ -26,7 +28,7 @@ Une ligne par séance de travail. Total visé : environ 12 h par membre.
 
 | Membre | Total |
 |---|---|
-| Malek Khelil (membre 1) | 6 h 40 |
+| Malek Khelil (membre 1) | 8 h 25 |
 | Théo Benguigui (membre 2) | 9 h 30 |
 | Abdou Mohamed Cherif (membre 3) | 2 h 40 |
 | Anass Abarkane (membre 4) | 8 h |
