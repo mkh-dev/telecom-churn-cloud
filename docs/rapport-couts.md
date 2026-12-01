@@ -9,7 +9,7 @@ relevé du 30/11 et mise en forme : membre 1.
 | Élément | Valeur |
 |---|---|
 | Budget `budget-churn` | **23 € par mois** (≈ 25 $), portée abonnement, créé le 24/11 par [`infra/budget.sh`](../infra/budget.sh) |
-| Alertes e-mail | réel > 50 %, > 80 %, > 100 % ; prévu > 100 %. **À ajouter : 20 %** (demandé par le sujet : 20, 50 et 80 %) |
+| Alertes e-mail | réel > **20 %** (ajoutée le 30/11 par le membre 2), > 50 %, > 80 %, > 100 % ; prévu > 100 % (le sujet demande 20, 50 et 80 %) |
 | Container Apps (API) | Consommation, 0,25 vCPU / 0,5 Gi, **0 réplica au repos** |
 | Functions | Flex Consumption (facturé à l'exécution) |
 | Cosmos DB | **Free Tier** (1 000 RU/s et 25 Go gratuits) |
