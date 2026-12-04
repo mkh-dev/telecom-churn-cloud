@@ -146,7 +146,7 @@ pour 1 000 clients : 8 ms (1.0.0) et 35 ms (2.0.0).
 0 réplica (capture [`docs/captures/13-api-0-replica.png`](docs/captures/13-api-0-replica.png)) et redémarre au premier appel (démarrage à froid de
 10 à 15 s sur 0,25 vCPU, couvert par les nouvelles tentatives du worker).
 
-**Coûts** : budget de 23 € (≈ 25 $) par mois avec alertes à 50, 80 et 100 %, relevés et suppression finale
+**Coûts** : budget de 23 € (≈ 25 $) par mois avec alertes à 20, 50, 80 et 100 %, relevés et suppression finale
 dans [`docs/rapport-couts.md`](docs/rapport-couts.md) (scripts `infra/budget.sh`, `infra/cost_report.sh`,
 `infra/teardown.sh`).
 
@@ -341,4 +341,4 @@ synthèse vocale (voix française de Microsoft Edge).
 
 ## Sections à compléter
 
-- Rapport de coûts : relevé à J15 (≈ 08/12) filtré sur `projet=dscc`, puis preuve de suppression après la soutenance ([`docs/rapport-couts.md`](docs/rapport-couts.md))
+- Rapport de coûts : preuve de suppression après la remise de la vidéo (relevé final du 04/12 fait) ([`docs/rapport-couts.md`](docs/rapport-couts.md))
